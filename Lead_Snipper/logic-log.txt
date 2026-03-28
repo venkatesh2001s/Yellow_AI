@@ -1,0 +1,14 @@
+Logic Log – Lead Sniper Workflow
+
+1. API Rate Limit Handling:
+- GitHub allows 60 requests/hour (unauthenticated)
+- Limited results to 5 users
+- Reduced unnecessary API calls
+
+2. Optimization:
+- Filter applied early
+- Batch processing used
+
+3. Improvements:
+- Use GitHub token (5000/hour)
+- Add delay node

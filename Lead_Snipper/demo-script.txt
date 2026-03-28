@@ -1,0 +1,6 @@
+1. This is my Lead Sniper workflow in n8n
+2. It fetches GitHub stargazers
+3. Fetches user profiles
+4. Filters high-value users
+5. Generates a pitch
+6. Sends message to Discord

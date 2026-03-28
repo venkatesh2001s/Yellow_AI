@@ -1,0 +1,10 @@
+AI Log
+
+Prompt 1:
+"Write Python asyncio code to fetch API data concurrently using aiohttp and asyncio.gather"
+
+Prompt 2:
+"Add error handling to Python async API calls so the script continues even if one request fails"
+
+Prompt 3:
+"Generate a polite apology message for delivery delay caused by bad weather"

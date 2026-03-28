@@ -1,0 +1,75 @@
+{
+  "name": "Lead Sniper Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/n8n-io/n8n/stargazers"
+      },
+      "id": "1",
+      "name": "Get Stargazers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "functionCode": "return items.slice(0, 5);"
+      },
+      "id": "2",
+      "name": "Limit Results",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "={{'https://api.github.com/users/' + $json.login}}"
+      },
+      "id": "3",
+      "name": "Get User Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.followers}}",
+              "operation": "larger",
+              "value2": 100
+            },
+            {
+              "value1": "={{$json.public_repos}}",
+              "operation": "larger",
+              "value2": 50
+            }
+          ]
+        }
+      },
+      "id": "4",
+      "name": "Filter High Value",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{ json: { pitch: `Reach out to ${$json.name} who works at ${$json.company} and is interested in ${$json.bio}` } }];"
+      },
+      "id": "5",
+      "name": "Generate Pitch",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "url": "YOUR_DISCORD_WEBHOOK_URL",
+        "method": "POST",
+        "jsonParameters": true,
+        "bodyParametersJson": "={\"content\": \"🔥 High Value Lead Found!\\nName: \" + $json.name + \"\\nBio: \" + $json.bio + \"\\nPitch: \" + $json.pitch}"
+      },
+      "id": "6",
+      "name": "Send to Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1
+    }
+  ]
+}
